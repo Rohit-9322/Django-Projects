@@ -1,10 +1,316 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends 'shop/basic.html' %}
+
+{% block title %}Welcome to My Awesome Store{% endblock %}
+
+{% block css %}
+
+body {
+    background: #f4f6fb;
+    color: #1e293b;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #101828, #243b60, #405b83);
+    color: white;
+    padding: 90px 25px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(16, 24, 40, 0.18);
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #dce6f5;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    line-height: 1.7;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.13);
+    color: #ffd166;
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero .btn {
+    padding: 13px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+.hero .btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Section Heading */
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-weight: 800;
+    color: #172554;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+/* Menu Cards */
+.menu-card {
+    background: white;
+    padding: 32px 22px;
+    border-radius: 16px;
+    text-align: center;
+    height: 100%;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    transition: all 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.12);
+    border-color: #c7d2fe;
+}
+
+.menu-icon {
+    width: 75px;
+    height: 75px;
+    line-height: 75px;
+    background: #eef2ff;
+    border-radius: 20px;
+    font-size: 35px;
+    margin: 0 auto 20px;
+}
+
+.menu-card h4 {
+    font-weight: 700;
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.menu-card p {
+    color: #64748b;
+    min-height: 48px;
+    line-height: 1.6;
+}
+
+.menu-card .btn {
+    border-radius: 7px;
+    padding: 9px 22px;
+    font-weight: 600;
+}
+
+/* Footer */
+.home-footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px 0 10px;
+    margin-top: 35px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 18px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .menu-card {
+        padding: 25px 15px;
+    }
+}
+
+{% endblock %}
+
+
+{% block body %}
+
+<div class="container my-5">
+
+    <!-- Hero Section -->
+    <div class="hero">
+
+        <div class="hero-tag">
+            ✨ Welcome to My Awesome Store
+        </div>
+
+        <h1>Discover Something Amazing!</h1>
+
+        <p>
+            Explore our collection of amazing products,
+            discover the latest trends and enjoy a wonderful
+            shopping experience.
+        </p>
+
+        <a href="/shop/" class="btn btn-warning btn-lg">
+            🛍️ Shop Now
+        </a>
+
+        <a href="#website-sections" class="btn btn-outline-light btn-lg">
+            Explore More ↓
+        </a>
+
+    </div>
+
+
+    <!-- Website Sections -->
+    <div id="website-sections" class="mt-5">
+
+        <div class="section-heading">
+            <h2>Explore Our Website</h2>
+            <p>Everything you need, all in one place.</p>
+        </div>
+
+
+        <div class="row">
+
+            <!-- Shop -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="menu-card">
+
+                    <div class="menu-icon">🛍️</div>
+
+                    <h4>Shop</h4>
+
+                    <p>
+                        Explore our latest products and discover
+                        amazing shopping deals.
+                    </p>
+
+                    <a href="/shop/" class="btn btn-primary">
+                        Visit Shop →
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Blog -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="menu-card">
+
+                    <div class="menu-icon">📰</div>
+
+                    <h4>Blog</h4>
+
+                    <p>
+                        Read interesting articles, latest news
+                        and shopping updates.
+                    </p>
+
+                    <a href="/blog/" class="btn btn-primary">
+                        Read Blog →
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- About -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="menu-card">
+
+                    <div class="menu-icon">ℹ️</div>
+
+                    <h4>About Us</h4>
+
+                    <p>
+                        Learn more about our store, our mission
+                        and what makes us special.
+                    </p>
+
+                    <a href="/shop/about" class="btn btn-primary">
+                        Know More →
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Contact -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="menu-card">
+
+                    <div class="menu-icon">📞</div>
+
+                    <h4>Contact Us</h4>
+
+                    <p>
+                        Have questions? Get in touch with us.
+                        We are happy to help.
+                    </p>
+
+                    <a href="/shop/contact" class="btn btn-primary">
+                        Contact Us →
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Order Tracker -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="menu-card">
+
+                    <div class="menu-icon">📦</div>
+
+                    <h4>Order Tracker</h4>
+
+                    <p>
+                        Check your order status and stay updated
+                        on your shopping journey.
+                    </p>
+
+                    <a href="/shop/tracker" class="btn btn-primary">
+                        Track Order →
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="home-footer">
+
+        <p>
+            © 2026 My Awesome Store. All Rights Reserved.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

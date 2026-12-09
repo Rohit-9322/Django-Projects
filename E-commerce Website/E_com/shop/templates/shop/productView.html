@@ -1,24 +1,126 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title> Product page</title>
-</head>
+{% extends 'shop/basic.html' %}
 
-{% load templates %}
-<body>
-         {% for prd in Product %}
+{% block title %} product View Page ! {% endblock%}
+
+{% block body %}
+
+<!--<div class="container my-5">-->
+<!--    <div class="row">-->
+<!--    <h1>Product Details</h1>-->
+<!--    <hr>-->
+
+<!--    <div class="card" style="max-width: 500px;">-->
+<!--        <div class="card-body">-->
+<!--            <img src="/media/{{product.image}}">-->
+<!--            <h4 class="card-title">{{product.product_name}}</h4>-->
+<!--            <p class="card-text">-->
+<!--                {{product.desc}}-->
+<!--            </p>-->
+<!--            <h5>{{product.Price}}</h5>-->
+<!--            <button class="btn btn-primary" >-->
+<!--                Add to Cart-->
+<!--            </button>-->
+<!--             <button class="btn btn-primary">-->
+<!--                Bay Now-->
+<!--            </button>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    </div>-->
+<!--</div>-->
 
 
-    <p>Product Id -->{{prd.product_id}}</p>
-    <p>Product Name -->By {{prd.product_name}} on {{prd.pub_date}}</p>
-    <p>Product Category -->{{prd.category}}</p>
-    <p>Product Subcategory -->{{prd.subcategory}}</p>
-    <p>Product Price -->Price --> {{prd.price}}</p>
-    <p>Product Description -->{{prd.desc}}</p>
-    <p>Product Image -->{{prd.image}}</p>
+<div class="container my-5">
+    <div class="row">
+
+        <h1>Product Details</h1>
+        <hr>
+
+        <div class="card" style="max-width: 500px;">
+
+            <div class="card-body">
+
+                <img src="/media/{{product.image}}"
+                     class="card-img-top"
+                     alt="{{product.product_name}}">
+
+                <h4 class="card-title">
+                    {{product.product_name}}
+                </h4>
+
+                <p class="card-text">
+                    {{product.desc}}
+                </p>
+
+                <h5>₹{{product.Price}}</h5>
+
+                <button class="btn btn-primary">
+                    Add to Cart
+                </button>
+
+                <button class="btn btn-success">
+                    Buy Now
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</div>
 
 
-    {% endfor %}
-</body>
-</html>
+
+
+{% endblock%}
+
+
+{% block js %}
+
+<script>
+
+// console.log('working');
+
+if(localStorage.getItem('cart') == null) {
+    var cart = {}
+}
+else {
+        cart = JSON.parse(localStorage.getItem('cart'));
+
+
+    }
+
+$('.cart').click(function () {
+        console.log('clicked');
+
+
+         var idstr = this.id.toString();
+          // console.log(idstr);
+
+
+    if(cart[idstr] != undefined) {
+             cart[idstr] = cart[idstr] + 1;
+         }
+         else {
+             cart[idstr] = 1;
+
+         }
+
+        // console.log(cart);
+
+         localStorage.setItem('cart', JSON.stringify(cart));
+          document.getElementById('cart').innerHTML = Object.keys(cart).length;
+
+
+    });
+
+
+// Cart Showing
+$('#popcart').popover();
+document.getElementById("popcart").setAttribute('data-content','<h5> Cart for Your item</h5>');
+$('#popcart').popover('show');
+
+
+
+
+</script>
+
+{% endblock %}

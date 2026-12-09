@@ -1,7 +1,11 @@
+import json
+from urllib import response
+
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import Product
+from .models import Product, contact as Contact , order, orderUpdate
 from math import ceil
+import json
 
 
 # Create your views here.
@@ -16,7 +20,7 @@ def index(request):
     #             [Products, range(1,nSlides), nSlides]]
 
     allprods = []
-    catprods = Product.objects.values('category')
+    catprods = Product.objects.values('category','product_id')
     cats ={item['category'] for item in catprods}
 
     for cat in cats:
@@ -27,33 +31,86 @@ def index(request):
 
         allprods.append([prod, range(1,nSlides), nSlides])
 
-
-
     params = {'allprods': allprods}
     return render(request, 'shop/index.html', params)
+
+
 
 def about(request):
     return render(request, 'shop/about.html')
 
 
+
+
 def contact(request):
+    if request.method == 'POST':
+        name = request.POST.get('name', '')
+        email = request.POST.get('email', '')
+        phone = request.POST.get('phone', '')
+        desc = request.POST.get('desc', '')
+        contact = Contact(name=name, email=email, phone=phone, desc=desc)
+        contact.save()
+
+        thank = True
+        id = contact.msg_id
+        return render(request, 'shop/contact.html', {'thank': thank, 'id': id})
+
     return render(request, 'shop/contact.html')
 
+
+
 def tracker(request):
-    return HttpResponse(" This is tracker page !")
+    if request.method == 'POST':
+        orderId = request.POST.get('orderId', '')
+        email = request.POST.get('email', '')
+        try:
+            orders = order.objects.filter(order_id=orderId, email=email)
+            if len(orders) > 0 :
+                update = orderUpdate.objects.filter(order_id=orderId)
+                updates = []
+                for item in update:
+                    updates.append({'text': item.update_desc, 'time' : item.timestamp})
+                response = json.dumps(updates, default=str)
+                return HttpResponse(response)
+            else:
+                return HttpResponse('{}')
+        except Exception as e:
+            return HttpResponse('{}')
+
+    return render(request, 'shop/tracker.html')
+
+
 
 def search(request):
-    return HttpResponse(" This is search page !")
-
-# def productView(request):
-#     context = { 'Product' : Product.objects.all()}
-#     return render(request, 'shop/productView.html', context)
+    return render(request, 'shop/search.html')
 
 
-def productView(request):
-    return HttpResponse(" This is productView page !")
+
+def productView(request, myid):
+  # frcth the product my id
+    product = Product.objects.filter(product_id=myid)
+    return render(request, 'shop/productView.html',{'product':product[0]})
+
+
 
 def checkout(request):
-    return HttpResponse(" This is checkout page !")
+
+    if request.method == 'POST':
+        items_json = request.POST.get('itemsJson', '')
+        name = request.POST.get('name', '')
+        email = request.POST.get('email', '')
+        address = request.POST.get('address', '')
+        phone = request.POST.get('phone', '')
+
+        orders = order(items_json=items_json,name=name, email=email, address= address ,phone=phone, )
+        orders.save()
+        update = orderUpdate(order_id=orders.order_id, update_desc="The Order Has Been Placed !")
+        update.save()
+        thank = True
+        id = orders.order_id
+        return render(request, 'shop/checkout.html', {'thank': thank, 'id': id})
+    return render(request, 'shop/checkout.html')
+
+
 
 

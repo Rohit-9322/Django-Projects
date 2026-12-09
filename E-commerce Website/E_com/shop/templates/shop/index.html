@@ -29,6 +29,7 @@
          .carousel-control-next{
               top : auto;
               bottom : auto;
+<!--               padding-top: 50px;-->
           }
 
           body .no-padding{
@@ -51,7 +52,8 @@
 
       {% for product, range, nSlides in allprods %}
       <h2 class="my-4"  > Flash Sale on  {{product.0.category}} - Recommended Items </h2>
-  <div id="demo{{forloop.counter}}" class="carousel slide my-3" data-ride="carousel">
+      <div class="row"  >
+  <div id="demo{{forloop.counter}}" class=" col carousel slide my-3" data-ride="carousel" data-interval="3000" >
   <ul class="carousel-indicators">
       <li data-target="#demo{{forloop.counter}}" data-slide-to="0" class="active" > </li>
 
@@ -65,29 +67,35 @@
  <div class="container carousel-inner no-padding ">
 
      <div class="carousel-item active">
-     <div class="col-xs-3 col-sm-3 col-md-3">
-     <section class="card" style="max-width: 320px">
-  <img src='/media/{{product.0.image}}' class="card-img-top" alt="...">
-  <div class="card-body">
-    <h4 class="card-title">{{product.0.product_name}}</h4>
-    <p class="card-text">{{product.0.desc}}</p>
-    <a href="#" class="btn-solid theme-primary">Add to Card</a>
-  </div>
-</section>
-    </div>
+<!--     <div class="col-xs-3 col-sm-3 col-md-3">-->
+<!--     <section class="card" style="max-width: 320px">-->
+<!--  <img src='/media/{{product.0.image}}' class="card-img-top" alt="...">-->
+<!--  <div class="card-body">-->
+<!--    <h4 class="card-title">{{product.0.product_name}}</h4>-->
+<!--    <p class="card-text">{{product.0.desc}}</p>-->
+<!--    <button id="pr{{product.0.product_id}}" class="btn-solid theme-primary cart">Add to Card</button>-->
+<!--  </div>-->
+<!--</section>-->
+<!--    </div>-->
 
-     {% for i in product|slice:"1:"  %}
+
+<!-- |slice:"1:"-->
+     {% for i in product %}
      <div class="col-xs-3 col-sm-3 col-md-3">
     <section class="card" style="max-width: 320px">
   <img src='/media/{{i.image}}' class="card-img-top" alt="...">
   <div class="card-body">
-    <h4 class="card-title">{{i.product_name}}</h4>
-    <p class="card-text">{{i.desc}}</p>
-    <a href="#" class="btn-solid theme-primary">Add to Card</a>
+    <h4 class="card-title" id="namepr{{i.product_id}}">{{i.product_name}}</h4>
+    <p class="card-text">{{i.desc|slice:"0:30"}}...</p>
+    <span id="divpr{{i.product_id}}" class="divpr">
+     <button id="pr{{i.product_id}}" class="btn-solid theme-primary cart">Add to Card</button>
+    </span>
+    <a href="/shop/productView/{{i.product_id}}"> <button id="qv{{i.product_id}}" class="btn-solid theme-primary ">Quick View</button> </a>
+
   </div>
 </section>
     </div>
-    {% if forloop.counter|divisibleby:3 and forloop.counter > 0 %}
+    {% if forloop.counter|divisibleby:4 and forloop.counter > 0 %}
         </div> <div class="carousel-item ">
 
     {% endif %}
@@ -109,10 +117,208 @@
       <span class="carousel-cantrol-next-icon"> </span>
   </a>
 
+  </div>
       {% endfor %}
 
  </div>
   </div>
 
+
+
+
+{% endblock %}
+
+
+{% block js %}
+
+<script>
+
+// console.log('working');
+
+// Find out the cart item from localStoreg
+if(localStorage.getItem('cart') == null) {
+    var cart = {};
+}
+else {
+        cart = JSON.parse(localStorage.getItem('cart'));
+
+    }
+
+
+// If the add to cart button is clicked, add/increment the item
+$(document).on('click', 'button.cart', function () {
+
+    var idstr = this.id.toString();
+
+    if(cart[idstr] != undefined) {
+        qty = cart[idstr][0] + 1;
+         }
+         else {
+             qty = 1;
+             name = document.getElementById('name' + idstr).innerHTML;
+             cart[idstr] = [qty,name];
+         }
+
+
+         // cout Sum After localStorge.close()
+         var  sum = 0
+         for(var item in cart) {
+             sum = sum + cart[item][0];
+
+         }
+
+          localStorage.setItem('cart', JSON.stringify(cart));
+             // document.getElementById('cart').innerHTML = Object.keys(cart).length;
+           document.getElementById('cart').innerHTML = sum;
+           updateCart(cart)
+
+
+});
+
+
+//   --- Check The J Quary are run or not
+// console.log("jQuery test:", typeof jQuery);
+// console.log("$ test:", typeof $);
+// console.log(typeof $.fn.popover);
+
+// Cart Showing    # Adding Popover to Cart
+// $('#popcart').popover();
+// document.getElementById("popcart").setAttribute('data-content','<h5> Cart for Your item</h5>');
+// $('#popcart').popover('show');
+
+
+function updatepopover(cart){
+    console.log('We are Inside UpdatePopover');
+
+    var popstr = "";
+    popstr = popstr + "<h5> Cart for your iteam in my shopping cart </h5> " +
+        "<div class='mx-2 my-2'>";
+
+    var i = 1;
+    for(var item in cart) {
+
+        // Only show actual products, not Quick View buttons
+        if (item.startsWith('pr')) {
+            var productName = document.getElementById('name' + item);
+
+            if (productName != null) {
+
+                popstr = popstr + "<b>" + i + ". </b> ";
+                popstr = popstr + productName.innerHTML.slice(0, 19) +
+                    " ... Qty " + cart[item][0] + '<br/>';
+
+                i++;
+            }
+
+        }
+
+    }
+
+    popstr = popstr + "</div>";
+
+    popstr += "<a href='/shop/checkout'>" +
+    "<button class='btn btn-primary' id='checkout'>Checkout</button>" +
+    "</a> ";
+
+     popstr += "<button class='btn btn-danger' " +
+       "onclick='clearcart()' id='clearcart'>Clear Cart</button>";
+
+     $('#popcart').popover('dispose');
+
+    $('#popcart').popover({
+    html: true,
+    sanitize: false,
+    content: popstr,
+    container: 'body'
+});
+
+    $('#popcart').popover('show');
+}
+
+
+function clearcart() {
+
+    for (var item in cart) {
+
+        if (item.startsWith('pr')) {
+
+            var element = document.getElementById('div' + item);
+
+            if (element != null) {
+                element.innerHTML =
+                    "<button id='" + item +
+                    "' class='btn-solid theme-primary cart'>Add to Cart</button>";
+            }
+        }
+    }
+
+    cart = {};
+
+    localStorage.removeItem('cart');
+
+    updateCart(cart);
+}
+
+function updateCart(cart) {
+    for (var item in cart) {
+
+        var element = document.getElementById('div' + item);
+
+        if (element != null) {
+            element.innerHTML =
+                "<button id='minus" + item + "' class='btn btn-primary minus'>-</button> " +
+                "<span id='val" + item + "'>" + cart[item][0] + "</span> " +
+                "<button id='plus" + item + "' class='btn btn-primary plus'>+</button>";
+        }
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    var  sum = 0
+         for(var item in cart) {
+             sum = sum + cart[item][0];
+
+         }
+         document.getElementById('cart').innerHTML = sum;
+         // console.log(cart)
+         updatepopover(cart)
+
+}
+
+updateCart(cart)
+
+
+
+// Minus button
+$(document).on('click', '.minus', function () {
+
+    var a = this.id.slice(7);
+
+    cart['pr' + a][0] = cart['pr' + a][0] - 1;
+
+    if (cart['pr' + a][0] <= 0) {
+
+        delete cart['pr' + a][0];
+
+        document.getElementById('divpr' + a).innerHTML =
+            "<button id='pr" + a + "' class='btn-solid theme-primary cart'>Add to Cart</button>";
+    }
+
+    updateCart(cart);
+
+});
+
+
+// Plus button
+$(document).on('click', '.plus', function () {
+
+    var a = this.id.slice(6);
+
+    cart['pr' + a][0] = cart['pr' + a][0] + 1;
+
+    updateCart(cart);
+
+});
+
+</script>
 
 {% endblock %}

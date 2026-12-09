@@ -2,4 +2,117 @@
 
 {% block title %} This Is About Page! {% endblock%}
 
-{% block body %} This Body Of About {% endblock%}
+{% block css %}
+
+.about-section {
+        padding: 50px 20px;
+        background-color: #f8f9fa;
+        border-radius: 12px;
+        margin-top: 40px;
+    }
+
+    .about-section h1 {
+        color: #212529;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .about-line {
+        width: 80px;
+        height: 4px;
+        background-color: #007bff;
+        margin: 0 auto 30px;
+        border-radius: 5px;
+    }
+
+    .about-section h3 {
+        color: #007bff;
+        margin-bottom: 15px;
+    }
+
+    .about-section p {
+        color: #555;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .about-card {
+        background-color: white;
+        padding: 25px;
+        margin-top: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    .about-card h4 {
+        color: #212529;
+        margin-bottom: 12px;
+    }
+
+    .about-footer {
+        text-align: center;
+        margin-top: 30px;
+        color: #007bff;
+        font-weight: bold;
+    }
+
+{% endblock %}
+
+{% block body %}
+
+<div class="container">
+
+    <div class="about-section">
+
+        <h1>About Us</h1>
+        <div class="about-line"></div>
+
+        <div class="about-card">
+            <h3>Welcome to My Awesome Cart!</h3>
+
+            <p>
+                My Awesome Cart is an online shopping platform
+                where you can explore and purchase different products
+                easily and conveniently.
+            </p>
+
+            <p>
+                We aim to provide quality products at affordable prices
+                and make your shopping experience simple, comfortable
+                and enjoyable.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h4>Our Mission</h4>
+            <p>
+                Our mission is to make online shopping easy,
+                reliable and accessible for everyone.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h4>Why Choose Us?</h4>
+            <p>
+                ✔ Easy shopping experience<br>
+                ✔ Quality products<br>
+                ✔ Affordable prices<br>
+                ✔ Customer satisfaction
+            </p>
+        </div>
+
+        <div class="about-footer">
+            Thank you for visiting My Awesome Cart!
+        </div>
+
+    </div>
+
+</div>
+
+
+
+{% endblock%}
+
+
+

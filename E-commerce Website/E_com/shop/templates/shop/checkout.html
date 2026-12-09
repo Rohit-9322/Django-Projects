@@ -1,10 +1,105 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends 'shop/basic.html' %}
+
+{% block title %} This Is checkout Page! {% endblock %}
+
+{% block body %}
+
+<div class="container my-5">
+     <h1>Checkout</h1>
+          <hr>
+    <div class="col  my-4" >
+    <h4> Step1 - Review Your Item </h4>
+    <div >
+
+        <ul class="list-group" id="items">
+         </ul>
+        <hr>
+</div>
+        <div class="col my 4">
+
+          <h4>Delivery Details</h4>
+
+        <form action="/shop/checkout/" method="POST" > {% csrf_token %}
+            <input type="hidden" name="itemsJson" id="itemsJson" name="itemsJson">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" id="name" name="name"
+                   placeholder="Enter your name">
+        </div>
+
+        <div class="form-group mt-3">
+            <label>Email</label>
+            <textarea type="email" class="form-control" id="email" name="email"
+                      placeholder="Enter your Email"></textarea>
+        </div>
+
+        <div class="form-group mt-3">
+            <label>Address</label>
+            <textarea class="form-control" id="address" name="address"
+                      placeholder="Enter your address"></textarea>
+        </div>
+
+        <div class="form-group mt-3">
+            <label>Phone Number</label>
+            <input type="tel" class="form-control" id="phone" name="phone"
+                   placeholder="Enter phone number">
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3">
+            Place Order
+        </button>
+    </form>
+
+        </div>
+</div>
+</div>
+
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+if(localStorage.getItem('cart') == null) {
+    var cart = {};
+}
+else {
+        cart = JSON.parse(localStorage.getItem('cart'));
+
+    }
+console.log(cart)
+
+var sum = 0;
+if($.isEmptyObject(cart)){
+
+    mystr =` Cart Is MT , Please add the Item Before Checking out !`
+    $('#items').append(mystr)
+}
+else {
+    for (item in cart) {
+        let name = cart[item][1];
+        let qty = cart[item][0];
+        sum = sum + qty;
+        mystr = `<li class="list-group-item d-flex justify-content-between align-items-center">
+               ${name}
+               <span class="badge theme-primary">${qty}</span>
+               </li>`
+
+        $('#items').append(mystr);
+    }
+
+}
+document.getElementById('cart').innerHTML = sum;
+$('#itemsJson').val(JSON.stringify(cart));
+{% if thank %}
+alert('Thank for ordering with Us, Your oder is {{id}}.' +
+    'Use it to track your Oder using our oder tracker'
+)
+
+localStorage.clear();
+document.location = "/shop"
+{% endif %}
+</script>
+
+{% endblock %}

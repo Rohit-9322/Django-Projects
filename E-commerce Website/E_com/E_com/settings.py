@@ -58,7 +58,7 @@ ROOT_URLCONF = 'E_com.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': ['E_com/templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

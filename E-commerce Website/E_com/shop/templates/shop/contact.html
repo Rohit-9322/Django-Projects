@@ -1,4 +1,128 @@
+```html
 {% extends 'shop/basic.html' %}
-{% block title %} Contact page {% endblock %}
 
-{% block body %} This is contact page Body {% endblock %}
+{% block title %}Contact Us{% endblock %}
+
+{% block css %}
+<style>
+    .contact-section {
+        background: #f8f9fa;
+        padding: 40px;
+        border-radius: 12px;
+        margin-top: 30px;
+    }
+
+    .contact-section h2 {
+        color: #0d6efd;
+        font-weight: bold;
+    }
+
+    .contact-section label {
+        font-weight: 600;
+    }
+
+    .contact-info {
+        background: #0d6efd;
+        color: white;
+        padding: 25px;
+        border-radius: 10px;
+        height: 100%;
+    }
+
+    .contact-info h4 {
+        margin-bottom: 20px;
+    }
+
+    .contact-info p {
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+
+<div class="container my-5">
+    <div class="text-center">
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you. Please contact us anytime!</p>
+    </div>
+
+    <div class="row contact-section">
+
+        <div class="col-md-7">
+            <h2>Send Us a Message</h2>
+
+            <form action="/shop/contact/" method="post"> {% csrf_token %}
+                <div class="mb-3">
+                    <label>Your Name</label>
+                    <input type="text" class="form-control" id="name"  name="name"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Phone Number</label>
+                    <input type="tel" class="form-control" id="tel" name="phone"
+                           placeholder="Enter your phone number">
+                </div>
+
+                <div class="mb-3">
+                    <label>Your Message</label>
+                    <textarea class="form-control" rows="5" id="desc" name="desc"
+                              placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Send Message
+                </button>
+            </form>
+        </div>
+
+        <div class="col-md-5 mt-4 mt-md-0">
+            <div class="contact-info">
+                <h4>Get In Touch</h4>
+
+                <p><strong>Address:</strong><br>
+                    Pune,MH, IND
+                </p>
+
+                <p><strong>Email:</strong><br>
+                    rohitwankhade1@gmail.com
+                </p>
+
+                <p><strong>Phone:</strong><br>
+                    +91 000715280
+                </p>
+
+                <p><strong>Working Hours:</strong><br>
+                    Monday - Saturday<br>
+                    9:00 AM - 6:00 PM
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% block js %}
+<script>
+{% if thank %}
+alert('Your Request Send SuccessFull ' +
+    'With 1 day Action On our Requirement' +
+     'Thanks You!'
+)
+
+localStorage.clear();
+document.location = "/shop"
+</script>
+{% endif %}
+
+{% endblock %}
+
+{% endblock %}
