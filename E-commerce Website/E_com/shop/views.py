@@ -1,4 +1,5 @@
 import json
+from idlelib import query
 from urllib import response
 
 from django.shortcuts import render
@@ -34,6 +35,26 @@ def index(request):
     params = {'allprods': allprods}
     return render(request, 'shop/index.html', params)
 
+def serchMatch(query, item):
+    return True
+
+def search(request):
+    query = request.GET.get('search')
+    allprods = []
+    catprods = Product.objects.values('category', 'product_id')
+    cats = {item['category'] for item in catprods}
+
+    for cat in cats:
+        prodtemp = Product.objects.filter(category=cat)
+        prod = [item for item in prodtemp if serchMatch(query, item)]
+
+        n = len(prod)
+        nSlides = n // 4 + ceil((n / 4) - (n // 4))
+
+        allprods.append([prod, range(1, nSlides), nSlides])
+
+    params = {'allprods': allprods}
+    return render(request, 'shop/search.html', params)
 
 
 def about(request):
@@ -70,7 +91,7 @@ def tracker(request):
                 updates = []
                 for item in update:
                     updates.append({'text': item.update_desc, 'time' : item.timestamp})
-                response = json.dumps(updates, default=str)
+                response = json.dumps([updates, orders[0].items_json], default=str)
                 return HttpResponse(response)
             else:
                 return HttpResponse('{}')
@@ -81,8 +102,7 @@ def tracker(request):
 
 
 
-def search(request):
-    return render(request, 'shop/search.html')
+
 
 
 

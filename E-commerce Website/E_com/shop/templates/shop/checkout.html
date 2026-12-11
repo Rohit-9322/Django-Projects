@@ -5,7 +5,7 @@
 
 {% block body %}
 
-<div class="container my-5">
+<div class="container my-5" xmlns="http://www.w3.org/1999/html">
      <h1>Checkout</h1>
           <hr>
     <div class="col  my-4" >
@@ -14,6 +14,21 @@
 
         <ul class="list-group" id="items">
          </ul>
+        </br>
+
+         <h4> All Product Total   </h4>
+        <div class="d-flex justify-content-between align-items-center
+            p-3 mt-3 bg-light border rounded">
+
+            <h5 class="mb-0 font-weight-bold">Total Price:</h5>
+            <h5 class="mb-0 text-success font-weight-bold">
+            ₹ <span id="totalPrice" ></span>
+             </h5>
+
+        </div>
+
+
+
         <hr>
 </div>
         <div class="col my 4">
@@ -71,6 +86,7 @@ else {
 console.log(cart)
 
 var sum = 0;
+var totalPrice = 0
 if($.isEmptyObject(cart)){
 
     mystr =` Cart Is MT , Please add the Item Before Checking out !`
@@ -80,7 +96,10 @@ else {
     for (item in cart) {
         let name = cart[item][1];
         let qty = cart[item][0];
+        let  itemPrice = cart[item][2]
         sum = sum + qty;
+        totalPrice = totalPrice + qty * itemPrice
+
         mystr = `<li class="list-group-item d-flex justify-content-between align-items-center">
                ${name}
                <span class="badge theme-primary">${qty}</span>
@@ -89,8 +108,10 @@ else {
         $('#items').append(mystr);
     }
 
+
 }
 document.getElementById('cart').innerHTML = sum;
+document.getElementById('totalPrice').innerHTML = totalPrice;
 $('#itemsJson').val(JSON.stringify(cart));
 {% if thank %}
 alert('Thank for ordering with Us, Your oder is {{id}}.' +

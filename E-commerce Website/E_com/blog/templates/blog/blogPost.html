@@ -1,10 +1,224 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends 'blog/Basic.html' %}
+
+{% block title %}Blog Post | My Awesome Store{% endblock %}
+
+{% block css %}
+
+/* Blog Post Design */
+
+.blog-post {
+    max-width: 900px;
+    margin: auto;
+}
+
+.post-header {
+    background: linear-gradient(120deg, #101828, #344b70);
+    color: white;
+    padding: 55px 30px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.post-header h1 {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.post-header p {
+    color: #dce4f0;
+    margin-top: 15px;
+}
+
+.post-content {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.post-content h2 {
+    color: #172554;
+    font-weight: 750;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.post-content p {
+    color: #64748b;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.post-about {
+    background: #f1f5f9;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 35px;
+}
+
+.post-about h3 {
+    color: #172554;
+    font-weight: 700;
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.github-link {
+    background: #172554;
+    color: white;
+}
+
+.facebook-link {
+    background: #1877f2;
+    color: white;
+}
+
+.post-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #64748b;
+}
+
+@media(max-width: 768px) {
+    .post-header h1 {
+        font-size: 28px;
+    }
+
+    .post-content {
+        padding: 22px;
+    }
+}
+
+{% endblock %}
+
+
+{% block body %}
+
+<div class="container my-5">
+    {% for i in post %}
+    <div class="blog-post">
+
+        <!-- Blog Title -->
+
+        <div class="post-header">
+
+            <h1>{{i.title}}</h1>
+
+            <p>
+                Welcome to my blog! Explore interesting ideas,
+                knowledge and experiences.
+            </p>
+
+        </div>
+
+
+        <!-- Blog Content -->
+
+        <div class="post-content">
+
+            <!-- Heading 1 -->
+
+<!--            <h2>1. Introduction</h2>-->
+              <h2>{{i.head0}}</h2>
+
+            <p>
+               {{i.chead0}}
+            </p>
+
+
+            <!-- Heading 2 -->
+
+<!--            <h2>2. Main Content</h2>-->
+            <h2>{{i.head1}}</h2>
+
+            <p>
+               {{i.head1}}
+            </p>
+
+
+            <!-- Heading 3 -->
+
+<!--            <h2>3. Conclusion</h2>-->
+             <h2>{{i.head2}}</h2>
+
+            <p>
+               {{i.head2}}
+            </p>
+
+
+            <!-- About Author -->
+
+            <div class="post-about">
+
+                <h3>About the Author</h3>
+
+                <p>
+                    Hello! Welcome to my blog. I enjoy sharing
+                    knowledge, technology updates and useful
+                    information with readers.
+                </p>
+
+                <hr>
+
+                <h3>Contact Us</h3>
+
+                <p>
+                    Connect with us through our social media:
+                </p>
+
+                <div class="social-links">
+
+                    <a href="https://github.com/rohitwankhade"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="github-link">
+                        GitHub
+                    </a>
+
+                    <a href="https://www.facebook.com/your-profile"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="facebook-link">
+                        Facebook
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+
+        <!-- Back to Blog -->
+
+        <div class="post-footer">
+
+            <a href="/blog/" class="btn btn-primary">
+                ← Back to Blog
+            </a>
+
+            <p class="mt-4">
+                © 2026 My Awesome Store. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
